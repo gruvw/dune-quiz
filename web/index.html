@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="Practice the Dune character and reference deck with 300 offline flashcard questions.">
   <title>Dune Quiz</title>
-  <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="manifest" href="./manifest.json" crossorigin="use-credentials">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./icon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./dunes-apple-180.png">
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
@@ -34,7 +34,7 @@
   <header class="topbar">
     <div class="header-inner">
       <a href="#practice" class="wordmark" aria-label="Dune Quiz, practice"><img src="./icon.svg" width="32" height="32" alt="">Dune Quiz</a>
-      <button type="button" id="open-help" class="icon-button" aria-label="Practice help and offline installation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#help"/></svg></button>
+      <button type="button" id="open-help" class="icon-button" aria-label="About Dune Quiz"><svg class="icon" aria-hidden="true" focusable="false"><use href="#help"/></svg></button>
     </div>
   </header>
   <nav aria-label="Main navigation" class="nav">
@@ -50,14 +50,14 @@
       <button type="button" id="back-index" class="back plain" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#back"/></svg>Back to index</button>
       <section id="practice" aria-label="Flashcard">
         <div id="card-area" class="paper" data-side="question">
-          <button type="button" class="flashcard" id="flashcard">
-            <span class="card-head">
+          <div class="card-head" aria-hidden="true">
               <span class="face-label">
                 <span class="on-question">Question</span>
                 <span class="on-answer return-label"><svg class="icon" aria-hidden="true"><use href="#return"/></svg>Show question</span>
               </span>
               <span id="badge"></span>
-            </span>
+          </div>
+          <button type="button" class="flashcard" id="flashcard">
             <span class="face-content">
               <span id="question-side" class="face on-question"><span id="prompt" class="prompt"></span></span>
               <span id="answer-side" class="face on-answer">
@@ -94,11 +94,11 @@
   </div>
   <div class="sr" aria-live="polite" id="announce"></div>
   <dialog id="about" aria-labelledby="help-title">
-    <div class="dialog-head"><h2 id="help-title">Practice guide</h2><button type="button" id="close-help" class="icon-button" aria-label="Close guide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg></button></div>
+    <div class="dialog-head"><h2 id="help-title">About Dune Quiz</h2><button type="button" id="close-help" class="icon-button" aria-label="Close About"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg></button></div>
     <div class="dialog-scroll" tabindex="0" role="region" aria-label="Practice instructions">
       <p>Recall the answer, then tap the card to check it. Mark your answer correct or incorrect.</p>
       <p>Missed questions return to practice after one hour. Each new incorrect answer restarts that hour. Open the question index to review any card sooner.</p>
-      <h3>Offline &amp; installation</h3><p id="offline-note"></p><button type="button" class="secondary" id="install" hidden>Install Dune Quiz</button><p id="install-note"></p>
+      <h3>Offline &amp; installation</h3><p id="offline-note"></p><p id="install-note"></p><a id="open-browser" href="./" target="_blank" rel="noopener" hidden>Open Dune Quiz in a new tab</a>
       <h3>About the deck</h3><p>300 questions from 45 character cards and 11 reference cards. Includes spoilers for Parts One and Two, Prophecy season one, and the Part Three trailers. Progress is saved in this browser.</p>
     </div>
   </dialog>
