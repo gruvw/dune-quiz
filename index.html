@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="Dune Quiz">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Practice the Dune character and reference deck with 300 offline flashcard questions.">
+  <title>Dune Quiz</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" focusable="false" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="monogram" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0B57D0"/><path d="M9 7h6.5a9 9 0 0 1 0 18H9zm4.5 4v10h2a5 5 0 0 0 0-10z" fill="#fff" fill-rule="evenodd"/></symbol>
+    <symbol id="cards" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 3.5h8"/></symbol>
+    <symbol id="index" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 15.8v-4.6M12 8h.01"/></symbol>
+    <symbol id="flip" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.1"/></symbol>
+    <symbol id="return" viewBox="0 0 24 24"><path d="m9 6-5 5 5 5M5 11h9a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+    <symbol id="pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="easy-bars" viewBox="0 0 24 24"><path d="M12 15v-6"/></symbol>
+    <symbol id="medium-bars" viewBox="0 0 24 24"><path d="M8.5 16v-5m7 5V8"/></symbol>
+    <symbol id="difficult-bars" viewBox="0 0 24 24"><path d="M5 18v-4m6.5 4V9m6.5 9V4"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="header-inner">
+      <a href="#practice" class="wordmark" aria-label="Dune Quiz, practice"><svg aria-hidden="true"><use href="#monogram"/></svg>Dune Quiz</a>
+      <nav aria-label="Main navigation" class="nav">
+        <button type="button" id="nav-practice"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cards"/></svg>Practice</button>
+        <button type="button" id="nav-library"><svg class="icon" aria-hidden="true" focusable="false"><use href="#index"/></svg>Question index</button>
+      </nav>
+      <button type="button" id="open-help" class="icon-button" aria-label="Practice help and offline installation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#help"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="heading">
+      <h1 id="page-title" tabindex="-1">Current question</h1>
+      <label class="select-wrap" id="level-wrap"><select id="difficulty" aria-label="Difficulty"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="difficult">Hard</option></select><svg class="icon down" aria-hidden="true" focusable="false"><use href="#chevron"/></svg></label>
+    </div>
+    <button type="button" id="back-index" class="back plain" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#back"/></svg>Back to index</button>
+    <section id="practice" aria-label="Flashcard">
+      <div id="card-area" class="paper">
+        <button type="button" class="flashcard" id="flashcard" aria-describedby="flip-hint">
+          <span class="card-head"><span class="face-title" id="face-title">Question</span><span id="badge"></span></span>
+          <span class="face-content" id="face-content"></span>
+          <span class="card-foot"><span class="flip-action" id="flip-hint"><svg class="icon" aria-hidden="true" focusable="false"><use id="flip-icon" href="#flip"/></svg><span id="flip-label">Reveal answer</span></span></span>
+        </button>
+        <div id="grading" class="grading" hidden>
+          <button type="button" id="wrong"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg>Incorrect</button>
+          <button type="button" id="right"><svg class="icon" aria-hidden="true" focusable="false"><use href="#tick"/></svg>Correct</button>
+        </div>
+      </div>
+      <div id="empty-practice" class="empty" hidden><h2 id="empty-title"></h2><p id="empty-note"></p><button type="button" class="secondary" id="browse">Browse questions</button></div>
+      <section class="progress-panel" id="progress" aria-label="Progress for selected difficulty">
+        <div class="progress-head"><h2>Your progress</h2><span id="progress-label"></span></div>
+        <div class="meter" role="progressbar" aria-label="Questions answered" id="meter"><span id="correct-bar"></span><span id="incorrect-bar"></span></div>
+        <div class="stats"><button type="button" data-status="correct"><svg class="icon" aria-hidden="true" focusable="false"><use href="#tick"/></svg>Correct <b id="correct-n">0</b></button><button type="button" data-status="incorrect"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg>Incorrect <b id="incorrect-n">0</b></button><button type="button" data-status="unanswered"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pending"/></svg>Unanswered <b id="unanswered-n">300</b></button></div>
+      </section>
+    </section>
+    <section id="library" aria-label="Question index" hidden>
+      <div id="filters" class="filters" role="group" aria-label="Filter by answer"></div>
+      <div class="list-summary"><h2 id="list-count"></h2><span>Last seen first</span></div>
+      <ul id="questions" class="questions"></ul>
+      <p class="empty" id="empty-list" hidden></p>
+    </section>
+    <p id="storage-warning" class="warning" hidden>Progress can only be kept for this session because browser storage is unavailable.</p>
+    <noscript>Enable JavaScript to study this deck.</noscript>
+  </main>
+  <div class="sr" aria-live="polite" id="announce"></div>
+  <dialog id="about" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">Practice guide</h2><button type="button" id="close-help" class="icon-button" aria-label="Close guide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg></button></div>
+    <p>Recall the answer, then tap the card to check it. Mark your answer correct or incorrect.</p>
+    <p>Missed questions return to practice after one hour. Each new incorrect answer restarts that hour. Open the question index to review any card sooner.</p>
+    <h3>Offline &amp; installation</h3><p id="offline-note"></p><button type="button" class="secondary" id="install" hidden>Install Dune Quiz</button><p id="install-note"></p>
+    <h3>About the deck</h3><p>300 questions from 45 character cards and 11 reference cards. Includes spoilers for Parts One and Two, Prophecy season one, and the Part Three trailers. Progress is saved in this browser.</p>
+  </dialog>
+</body>
+</html>
