@@ -1,31 +1,17 @@
 "use strict";
 
 // The same script supplies the page and its offline worker.
-const MARK_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#0B57D0\"/><path d=\"M9 7h6.5a9 9 0 0 1 0 18H9zm4.5 4v10h2a5 5 0 0 0 0-10z\" fill=\"#fff\" fill-rule=\"evenodd\"/></svg>";
-const ICONS = {
-  "192": "iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAA8FBMVEX////+/v78/f76+/75+/33+f31+P3z9vzt8/vp7/vf6fjR3/bI2fTE1vPA0/K90fK4zvGtx++mwe2fveyStOqMsOiJreiDqed5ouVnluFekOBUid1Gf9tBfNo4dtgwcNcnatUiZ9QdY9MZYNITXNESXNEQWtEPWtANWNALV9ALV88KVs8LVcsKVcwLVcoLVMoKVMsLVMkLU8cKU8gKUsYKUcQKUcIKUcEKUMAKUL8KT70JT70KTrsJTbkJTLUJSa8JSK0JR6sJR6oJR6kJRqkJRqcJRaYJRaQIRKIIQ6AIQ58IQp8IQp4IQp0IQZ0IQZxaR4RXAAAEoUlEQVR42u2dbVvaSBSGx9oWUavW4hsCVXzjLIWgIG+CCFIqAsn//zeL7l7d1jrJ6AYy99U+X0lCbiZkZs6ceY4SQ13cusPu1bnMXOWr7r3bM/4iZXRUa9ItyFxV6LvNsACc8U1eIlChO3JCAGh6VYlMda/xPwGqXlkiVSXo9/MFcLyKRK6KV3wtwKAtVqj99VUA9TuxRne1lwN8q4lFqg1eCFCc5MUq5d0vLwFodcQ6dZrmAP2GWKh6zxRgVBArVRqaAXhirTwTAFcslhsI8NdYrNY4CMDy+//1Bp8A3Iv1cv0APAHI0wOMCPcv+aEOoF9CAEj55nmAdkMgqjefA3A6glGn+AzAWEAa/wpwJyh9ewpQu2QBXFafAMAaQGT4M8BAcBr8CFC+5gFcX/wA4AlQ3n8AjQoRoFL/DuCKYJvgAaBRZgKUq/8CeCLcJpgCODUqwJXzCDAWrEaPAH0uQP8BoJ3nAhRaU4CJgDWZAvTJAANR5yUyQKmobgWtnnpdL6YM9WYpvrKR2El+PptVX6buZwrwXe9Wt1LHs+gJVGc+AI8Q63vZsAFuVGt+AA+P1Hoy3Ha4VqW5AkwV3z4Mc3KvZN4ASi1uHoQGcB4FgFJvP4XWCtEAKBXbOWMDKLWShgOoN4kTNsC0ET7DAVQsCQdQC4kcG0Cpj6dwAPXhCA6gVrNwALV6BAdQa6dwALVJB1BbdICFJBxAvc/AAdTKKRxAJWwB+Om4k8N0cnsjZjS6TtsI8I9yqUTc4CE6sxbggWF/LZBg12aAqVIfgmYHWbsBRJIBD9In2wHkaNM/2nJgO4DI7mLIY6J5A0hqyS/8e2g/gGTiofZm8weQtE8bLB0DACT1Vn/2HgFA9vRnryMARP82XcwiALLLoY0nogGQfe3pGwwAWdd2BccMgMyC7vwUA0DfBFsQAO2/YA0CkNO9iGI5BoBs6S6QgQCkdRfYhwDk3msusAMBkLVQJpYRAmyH0hdHCJDUxYcoABnNBZYpAAe6WRkF4EjXk1EATnSLHX8A/jxCv8mfGP8axXdk+KEEfTCHH07jJzT0KSV+Uo8Pq9ADW/jQ4gY8uEsPr+MXOOhLTPRFPvoyK32hm55qQE/2gKfb0BOe4ClngUl/72xO+jNJu9wRWwHOsImvx9kDXuoxPvn7N02/p2+AwG9BoW8Com/Dom+Eo29FpG8GpW/HhW+Ipm9Jp5sCwG0Z6MYYcGuS2C7aHAZuzxOuQRLeogpvEoa3acMb5c3UqnBhKb48a6tCvFkk3q4Tb5jKt6zFmwbjbZv5xtl463K8eTzfvh9fQIFfwgJfRIRfxgVfSIdfyohfTApfzotfUI1f0g5fVJBf1pFfWJNf2pRfXJZf3pdfYBlf4lr4Rcb5Zd6nPZqVfXK9J6YA0rJwXNRpijmAFCeWRUzz7hd5CcB0wG1VvK6mnfPq14nrFk1x7vS/pt9C96Btx+23v/p86LtS73gWRLwqXlFeCyBS9cpR337V/4DAXIlm0BVm+ur3Anskg2QPZ3wTyTu10B05wUeZZau0Jt05Dy8KfbdpdKBxus3FrTvsti/PZz7hvWx3792e8ff8DTonBEJWpm/EAAAAAElFTkSuQmCC",
-  "512": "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"
-};
-const RELEASE = "abdf8774fb60";
-function manifest(scope) {
-  return {
-    id: scope, name: "Dune Quiz", short_name: "Dune Quiz",
-    description: "Offline practice with 300 questions from the Dune flashcard deck.",
-    lang: "en", start_url: scope, scope, display: "standalone",
-    background_color: "#ffffff", theme_color: "#ffffff",
-    icons: [{src: new URL("icon.svg", scope).href, sizes: "any", type: "image/svg+xml", purpose: "any"}, ...[192, 512].map(size => ({
-      src: new URL("icon-" + size + ".png", scope).href,
-      sizes: size + "x" + size, type: "image/png", purpose: "any maskable"
-    }))]
-  };
-}
+const RELEASE = "7714ec38fdab";
 
 function startWorker(worker) {
   const scope = worker.registration.scope;
   const prefix = "dune-recall:" + scope + ":";
   const cacheKey = prefix + RELEASE;
   const url = name => new URL(name, scope).href;
-  const shell = ["index.html", "style.css", "app.js"].map(url);
+  const shell = [
+    "index.html", "style.css", "app.js", "manifest.webmanifest",
+    "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"
+  ].map(url);
   worker.addEventListener("install", event => {
     event.waitUntil((async () => {
       const cache = await caches.open(cacheKey);
@@ -46,22 +32,6 @@ function startWorker(worker) {
     const address = new URL(request.url);
     address.search = ""; address.hash = "";
     const href = address.href;
-    if (href === url("manifest.webmanifest")) {
-      event.respondWith(new Response(JSON.stringify(manifest(scope)), {headers: {"Content-Type": "application/manifest+json"}}));
-      return;
-    }
-    if (href === url("icon.svg")) {
-      event.respondWith(new Response(MARK_SVG, {headers: {"Content-Type": "image/svg+xml"}}));
-      return;
-    }
-    for (const size of [192, 512]) {
-      if (href === url("icon-" + size + ".png")) {
-        const bytes = Uint8Array.from(atob(ICONS[size]), ch => ch.charCodeAt(0));
-        event.respondWith(new Response(bytes, {headers: {"Content-Type": "image/png"}}));
-        return;
-      }
-    }
-    // Only own the three app files and the directory's start URL.
     const asset = href === scope ? shell[0] : href;
     if (shell.includes(asset)) {
       event.respondWith((async () => (await (await caches.open(cacheKey)).match(asset)) || fetch(request))());
@@ -492,7 +462,7 @@ function startPage() {
   try { raw = JSON.parse(localStorage.getItem(key)); } catch { /* A fresh or unavailable store starts a new deck. */ }
   let state = restore(raw);
   let route = "", shown = null, flipped = false, timer = 0, savedScroll = 0, lastIndexFocus = null;
-  let filter = "all", installEvent, channel;
+  let filter = "all", installEvent;
   const save = () => {
     try { localStorage.setItem(key, JSON.stringify(state)); }
     catch { $("storage-warning").hidden = false; }
@@ -517,7 +487,7 @@ function startPage() {
   function difficultyBadge(level) {
     const badge = make("span", undefined, "badge");
     badge.dataset.level = level;
-    badge.append(icon(level + "-bars"), document.createTextNode(LEVEL[level]));
+    badge.append(icon("level-" + level), document.createTextNode(LEVEL[level]));
     return badge;
   }
   function syncLevel() {
@@ -547,38 +517,33 @@ function startPage() {
   function showFace() {
     const q = BY_ID.get(shown);
     if (!q) return;
-    const face = $("face-content");
-    face.replaceChildren();
-    face.classList.remove("face-in");
-    void face.offsetWidth;
-    face.classList.add("face-in");
-    $("flashcard").classList.toggle("revealed",flipped);
-    $("face-title").textContent = flipped ? "Answer" : "Question";
-    $("badge").replaceChildren(difficultyBadge(q.level));
-    face.append(make(flipped ? "strong" : "span", flipped ? q.answer : q.prompt, flipped ? "answer" : "prompt"));
-    if (flipped) {
-      face.append(make("span",q.detail,"explanation"));
-      const refs = make("span",undefined,"refs");
-      q.refs.forEach(ref => {
-        const line = make("span",undefined,"citation");
-        line.append(make("b","Card "+ref),document.createTextNode("· "+TITLES[ref]));
-        refs.append(line);
-      });
-      face.append(refs);
-    }
-    $("flip-icon").setAttribute("href", flipped ? "#return" : "#flip");
-    $("flip-label").textContent = flipped ? "Show question" : "Reveal answer";
-    $("grading").hidden = !flipped;
-    $("flashcard").setAttribute("aria-label",flipped ? [LEVEL[q.level], q.answer,q.detail,...q.refs.map(ref=>"Card "+ref+", "+TITLES[ref]),"Show question"].join(". ") : LEVEL[q.level]+". "+q.prompt+" Reveal answer");
+    $("card-area").dataset.side = flipped ? "answer" : "question";
+    $("reveal").inert = flipped;
+    $("grading").inert = !flipped;
+    const label = flipped
+      ? [LEVEL[q.level], q.answer, q.detail, ...q.refs.map(ref => "Card " + ref + ", " + TITLES[ref]), "Show question"]
+      : [LEVEL[q.level], q.prompt, "Reveal answer"];
+    $("flashcard").setAttribute("aria-label", label.join(". "));
   }
   function displayCard(id) {
     $("card-area").hidden = !id;
     $("empty-practice").hidden = Boolean(id);
-    $("grading").hidden = true;
     shown = id;
     flipped = false;
     if (id) {
-      seen(state,id,Date.now()); save(); showFace();
+      const q = BY_ID.get(id);
+      $("prompt").textContent = q.prompt;
+      $("answer").textContent = q.answer;
+      $("explanation").textContent = q.detail;
+      $("badge").replaceChildren(difficultyBadge(q.level));
+      $("refs").replaceChildren(...q.refs.map(ref => {
+        const line = make("span", undefined, "citation");
+        line.append(make("b", "Card " + ref), document.createTextNode("· " + TITLES[ref]));
+        return line;
+      }));
+      seen(state, id, Date.now());
+      save();
+      showFace();
       return;
     }
     let next = Infinity;
@@ -624,7 +589,7 @@ function startPage() {
     const index=parts[0]==="index";
     const previous=route;
     route=detail?"detail":index?"index":"practice";
-    if (previous==="index" && detail) savedScroll=window.scrollY;
+    if (previous==="index" && detail) savedScroll=$("page-scroll").scrollTop;
     if (index) filter=Object.hasOwn(STATUS,parts[1])?parts[1]:"all";
     syncLevel();
     for (const [tab,active] of [["practice",route==="practice"],["library",route!=="practice"]]) {
@@ -645,8 +610,8 @@ function startPage() {
       if (index && previous==="detail") {
         const row=$("questions").querySelector('[data-id="'+lastIndexFocus+'"]');
         (row || $("page-title")).focus({preventScroll:true});
-        window.scrollTo(0,savedScroll);
-      } else { window.scrollTo(0,0); $("page-title").focus({preventScroll:true}); }
+        $("page-scroll").scrollTop=savedScroll;
+      } else { $("page-scroll").scrollTop=0; $("page-title").focus({preventScroll:true}); }
     }
   }
   function score(result) {
@@ -659,6 +624,12 @@ function startPage() {
     (shown?$("flashcard"):$("browse")).focus({preventScroll:true});
   }
   $("flashcard").addEventListener("click",()=>{ if (shown) { flipped=!flipped; showFace(); } });
+  $("reveal").addEventListener("click", () => {
+    if (!shown || flipped) return;
+    $("flashcard").focus({preventScroll: true});
+    flipped = true;
+    showFace();
+  });
   $("wrong").addEventListener("click",()=>score("incorrect"));
   $("right").addEventListener("click",()=>score("correct"));
   $("nav-practice").addEventListener("click",()=>{ if (route!=="practice") go("practice"); });
@@ -694,11 +665,6 @@ function startPage() {
     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) $("about").close();
   }});
   const assetBase=new URL("./",document.baseURI).href;
-  function link(rel,href) {
-    const el=document.createElement("link"); el.rel=rel; el.href=href; document.head.append(el);
-  }
-  link("icon","data:image/svg+xml;charset=utf-8,"+encodeURIComponent(MARK_SVG));
-  link("apple-touch-icon","data:image/png;base64,"+ICONS[192]);
   const pwaStatus=()=>{
     const installed=window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     $("install").hidden=!installEvent || installed;
@@ -706,10 +672,6 @@ function startPage() {
   };
   const controlled=()=>{
     if (navigator.serviceWorker.controller?.scriptURL !== new URL("app.js", assetBase).href) return;
-    if (!channel) {
-      link("manifest",new URL("manifest.webmanifest",assetBase).href);
-      channel=true;
-    }
     $("offline-note").textContent="Ready offline. This device has a copy of all 300 questions.";
   };
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;pwaStatus();});
