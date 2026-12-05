@@ -45,17 +45,14 @@
     <main id="main">
       <div class="heading">
         <h1 id="page-title" tabindex="-1">Current question</h1>
-        <label class="select-wrap" id="level-wrap"><select id="difficulty" aria-label="Difficulty"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="difficult">Hard</option></select><svg class="icon down" aria-hidden="true" focusable="false"><use href="#chevron"/></svg></label>
+        <button type="button" id="open-study-filters" class="filter-toggle" aria-haspopup="dialog" aria-controls="study-filters">Filters</button>
       </div>
       <button type="button" id="back-index" class="back plain" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#back"/></svg>Back to index</button>
       <section id="practice" aria-label="Flashcard">
         <div id="card-area" class="paper" data-side="question">
-          <div class="card-head" aria-hidden="true">
-              <span class="face-label">
-                <span class="on-question">Question</span>
-                <span class="on-answer return-label"><svg class="icon" aria-hidden="true"><use href="#return"/></svg>Show question</span>
-              </span>
-              <span id="badge"></span>
+          <div class="card-head">
+            <span id="badge" class="card-badges"></span>
+            <button type="button" id="skip" class="skip" aria-label="Skip question">Skip</button>
           </div>
           <button type="button" class="flashcard" id="flashcard">
             <span class="face-content">
@@ -75,8 +72,8 @@
             </div>
           </div>
         </div>
-        <div id="empty-practice" class="empty" hidden><h2 id="empty-title"></h2><p id="empty-note"></p><button type="button" class="secondary" id="browse">Browse questions</button></div>
-        <section class="progress-panel" id="progress" aria-label="Progress for selected difficulty">
+        <div id="empty-practice" class="empty" hidden><h2 id="empty-title"></h2><p id="empty-note"></p><button type="button" class="secondary" id="resume-skipped" hidden>Show skipped question</button> <button type="button" class="secondary" id="browse">Browse questions</button></div>
+        <section class="progress-panel" id="progress" aria-label="Progress for selected questions">
           <div class="progress-head"><h2>Your progress</h2><span id="progress-label"></span></div>
           <div class="meter" role="progressbar" aria-label="Questions answered" id="meter"><span id="correct-bar"></span><span id="incorrect-bar"></span></div>
           <div class="stats"><button type="button" data-status="correct"><svg class="icon" aria-hidden="true" focusable="false"><use href="#tick"/></svg>Correct <b id="correct-n">0</b></button><button type="button" data-status="incorrect"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg>Incorrect <b id="incorrect-n">0</b></button><button type="button" data-status="unanswered"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pending"/></svg>Unanswered <b id="unanswered-n">300</b></button></div>
@@ -93,12 +90,26 @@
     </main>
   </div>
   <div class="sr" aria-live="polite" id="announce"></div>
+  <dialog id="study-filters" aria-labelledby="filter-title">
+    <div class="dialog-head"><h2 id="filter-title">Filters</h2><button type="button" id="close-filters" class="icon-button" aria-label="Cancel filter changes"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <div class="dialog-scroll filter-fields">
+      <fieldset><legend>Source</legend>
+        <div class="choices" id="choices-sources"></div>
+      </fieldset>
+      <fieldset><legend>Difficulty</legend>
+        <div class="choices" id="choices-levels"></div>
+      </fieldset>
+    </div>
+    <div class="filter-total" id="filter-total" aria-live="polite"></div>
+    <div class="filter-actions"><button type="button" id="reset-filters" class="text-action">Reset filters</button><button type="button" id="apply-filters" class="primary">Apply</button></div>
+  </dialog>
   <dialog id="about" aria-labelledby="help-title">
     <div class="dialog-head"><h2 id="help-title">About Dune Quiz</h2><button type="button" id="close-help" class="icon-button" aria-label="Close About"><svg class="icon" aria-hidden="true" focusable="false"><use href="#cross"/></svg></button></div>
     <div class="dialog-scroll" tabindex="0" role="region" aria-label="Practice instructions">
-      <p>Recall the answer, then tap the card to check it. Mark your answer correct or incorrect.</p>
-      <p>Missed questions return to practice after one hour. Each new incorrect answer restarts that hour. Open the question index to review any card sooner.</p>
+      <p>Tap the card to reveal the answer or turn it back over. Mark your answer correct or incorrect, or skip it to leave it unanswered.</p>
+      <p>Missed questions become eligible after one hour. Practice shuffles them and spaces them between new questions while both are available. Each incorrect answer restarts the hour. Open the question index to review any card sooner.</p>
       <h3>Offline &amp; installation</h3><p id="offline-note"></p><p id="install-note"></p><a id="open-browser" href="./" target="_blank" rel="noopener" hidden>Open Dune Quiz in a new tab</a>
+      <p>Filters apply to Practice and the Question index. Other includes books, trailers, deck details and questions comparing different works.</p>
       <h3>About the deck</h3><p>300 questions from 45 character cards and 11 reference cards. Includes spoilers for Parts One and Two, Prophecy season one, and the Part Three trailers. Progress is saved in this browser.</p>
     </div>
   </dialog>
